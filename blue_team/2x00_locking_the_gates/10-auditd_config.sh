@@ -12,7 +12,7 @@ printf '%s\n' \
  '-w /etc/pam.d/ -p wa -k pam_config' '-w /etc/ssh/sshd_config -p wa -k sshd_config' \
  '-w /usr/bin/sudo -p x -k priv_esc' '-w /usr/bin/su -p x -k priv_esc' '-w /etc/sudoers -p wa -k sudoers' \
  '-w /usr/bin/wget -p x -k suspicious_download' '-w /usr/bin/curl -p x -k suspicious_download' \
- '-w /var/lib/mysql/ -p wa -k meddefense_db' '-w /etc/apache2/ -p wa -k meddefense_web' '-w /etc/init.d/ -p wa -k startup_scripts' \
+ '-w /var/lib/mysql/ -p wa -k meddefense_db' '-w /etc/apache2/ -p wa -k meddefense_web' '-w /etc/init.d/ -p wa -k startup_scripts' '-w /etc/cron.d/ -p wa -k cron_config' \
  '-w /opt/meddefense/billing-app/ -p wa -k meddefense_app' > "$file"
 ncpath="$(command -v nc || true)"; [[ -z $ncpath ]] || printf -- '-w %s -p x -k suspicious_netcat\n' "$(readlink -f "$ncpath")" >> "$file"
 chmod 640 "$file"; echo "[*] Deploying $(wc -l < "$file") rules"; augenrules --load

@@ -1,0 +1,57 @@
+{
+  "host": "billing-srv-01",
+  "generated_at": "2026-12-01T19:02:32.385893+00:00",
+  "tests_executed": 6,
+  "captured": 6,
+  "missed": 0,
+  "tests": [
+    {
+      "test_name": "sudo execution",
+      "expected_audit_key": "priv_esc",
+      "command_executed": "/usr/bin/sudo -n /usr/bin/true",
+      "timestamp": "2026-12-01T20:02:14+01:00",
+      "capture_status": "CAPTURED",
+      "matching_event_count": 2
+    },
+    {
+      "test_name": "shadow access attempt",
+      "expected_audit_key": "identity",
+      "command_executed": "/usr/sbin/runuser -u nobody -- /usr/bin/head -c 1 /etc/shadow",
+      "timestamp": "2026-12-01T20:02:17+01:00",
+      "capture_status": "CAPTURED",
+      "matching_event_count": 1
+    },
+    {
+      "test_name": "download tool execution",
+      "expected_audit_key": "suspicious_download",
+      "command_executed": "/usr/bin/curl --version",
+      "timestamp": "2026-12-01T20:02:20+01:00",
+      "capture_status": "CAPTURED",
+      "matching_event_count": 1
+    },
+    {
+      "test_name": "sshd config read",
+      "expected_audit_key": "sshd_config",
+      "command_executed": "/usr/bin/head -c 1 /etc/ssh/sshd_config",
+      "timestamp": "2026-12-01T20:02:23+01:00",
+      "capture_status": "CAPTURED",
+      "matching_event_count": 1
+    },
+    {
+      "test_name": "monitored application file write",
+      "expected_audit_key": "meddefense_app",
+      "command_executed": ": > '/opt/meddefense/billing-app/.audit-coverage-90648'",
+      "timestamp": "2026-12-01T20:02:26+01:00",
+      "capture_status": "CAPTURED",
+      "matching_event_count": 1
+    },
+    {
+      "test_name": "cron configuration test",
+      "expected_audit_key": "cron_config",
+      "command_executed": ": > '/etc/cron.d/meddefense-audit-90648'",
+      "timestamp": "2026-12-01T20:02:29+01:00",
+      "capture_status": "CAPTURED",
+      "matching_event_count": 1
+    }
+  ]
+}
