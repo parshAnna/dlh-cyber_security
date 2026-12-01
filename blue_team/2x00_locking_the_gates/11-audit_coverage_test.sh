@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+#!/bin/bash
 set -Eeuo pipefail
 (( EUID == 0 )) && command -v auditctl >/dev/null && command -v ausearch >/dev/null && command -v python3 >/dev/null || { echo '[ERROR] Run as root with auditd and Python 3 installed'; exit 2; }
 [[ $(systemctl is-active auditd) == active ]] && auditctl -s | grep -Eq '^enabled [12]$' || { echo '[ERROR] Audit subsystem is inactive'; exit 2; }
