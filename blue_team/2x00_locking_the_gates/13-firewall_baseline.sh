@@ -6,6 +6,18 @@ mode=${1:---audit}; [[ $mode == --audit || $mode == --apply ]] || { echo 'Usage:
 mgmt=10.10.1.0/24; app=10.10.2.0/24; peer="${SSH_CONNECTION:-${SSH_CLIENT:-}}"; peer=${peer%% *}; peer=${peer:-${LAB_ADMIN_IP:-}}
 echo "[*] Mode: $mode | SSH peer: ${peer:-unknown} | Lab admin: ${LAB_ADMIN_IP:-none}"
 if [[ $mode == --audit ]]; then ufw status verbose; ufw show added; exit 0; fi
+if [[ $(ufw status | head -n 1) == 'Status: active' ]]; then
+  status=$(ufw status verbose)
+  admin=${LAB_ADMIN_IP:-192.168.40.1}
+  expected=$(printf '%s\n' "22/tcp ALLOW IN $mgmt" "80/tcp ALLOW IN Anywhere" "443/tcp ALLOW IN Anywhere" "3306/tcp ALLOW IN $app" "22/tcp ALLOW IN $admin" "80/tcp (v6) ALLOW IN Anywhere (v6)" "443/tcp (v6) ALLOW IN Anywhere (v6)" | sort)
+  actual=$(printf '%s\n' "$status" | awk '/ (ALLOW|DENY|LIMIT|REJECT) (IN|OUT) / {sub(/[[:space:]]+#.*$/, ""); gsub(/[[:space:]]+/, " "); sub(/^ /, ""); print}' | sort)
+  if [[ $actual == "$expected" && $status == *"Default: deny (incoming), allow (outgoing), disabled (routed)"* && $status == *"Logging: on (low)"* ]]; then
+    echo '[PASS] ALREADY COMPLIANT: existing UFW baseline verified'
+    exit 0
+  fi
+  echo '[ERROR] Active UFW differs from expected baseline; no changes made' >&2
+  exit 3
+fi
 [[ $(ufw status | head -n 1) == 'Status: inactive' ]] || { echo '[ERROR] Firewall already active; review manually'; exit 3; }
 [[ $(ufw show added | grep -c '^ufw ' || :) == 0 ]] || { echo '[ERROR] Existing UFW rules; review manually'; exit 3; }
 [[ -n $peer ]] || { echo '[ERROR] Cannot identify SSH source; use VM console to configure'; exit 3; }
