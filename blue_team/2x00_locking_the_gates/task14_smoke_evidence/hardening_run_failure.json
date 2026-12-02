@@ -1,0 +1,66 @@
+{
+  "run_id": "20261202T123221Z-1841",
+  "started_at": "2026-12-02T12:32:21Z",
+  "finished_at": "2026-12-02T12:32:21Z",
+  "status": "failed",
+  "scheduled": 13,
+  "completed": 5,
+  "failed": 1,
+  "error": "7-service_minimization.sh failed (exit 7)",
+  "steps": [
+    {
+      "step": "0-baseline_snapshot.sh",
+      "started_at": "2026-12-02T12:32:21Z",
+      "finished_at": "2026-12-02T12:32:21Z",
+      "duration_seconds": 0,
+      "exit_code": 0,
+      "log": "/home/sysadmin/orch-smoke.Pr5bhz/hardening_evidence/20261202T123221Z-1841-0-baseline_snapshot.log",
+      "status": "passed"
+    },
+    {
+      "step": "lynis-before",
+      "started_at": "2026-12-02T12:32:21Z",
+      "finished_at": "2026-12-02T12:32:21Z",
+      "duration_seconds": 0,
+      "exit_code": 0,
+      "log": "/home/sysadmin/orch-smoke.Pr5bhz/hardening_evidence/20261202T123221Z-1841-lynis-before.log",
+      "status": "passed"
+    },
+    {
+      "step": "4-ssh_hardening.sh",
+      "started_at": "2026-12-02T12:32:21Z",
+      "finished_at": "2026-12-02T12:32:21Z",
+      "duration_seconds": 0,
+      "exit_code": 0,
+      "log": "/home/sysadmin/orch-smoke.Pr5bhz/hardening_evidence/20261202T123221Z-1841-4-ssh_hardening.log",
+      "status": "passed"
+    },
+    {
+      "step": "5-sysctl_hardening.sh",
+      "started_at": "2026-12-02T12:32:21Z",
+      "finished_at": "2026-12-02T12:32:21Z",
+      "duration_seconds": 0,
+      "exit_code": 0,
+      "log": "/home/sysadmin/orch-smoke.Pr5bhz/hardening_evidence/20261202T123221Z-1841-5-sysctl_hardening.log",
+      "status": "passed"
+    },
+    {
+      "step": "6-filesystem_hardening.sh",
+      "started_at": "2026-12-02T12:32:21Z",
+      "finished_at": "2026-12-02T12:32:21Z",
+      "duration_seconds": 0,
+      "exit_code": 0,
+      "log": "/home/sysadmin/orch-smoke.Pr5bhz/hardening_evidence/20261202T123221Z-1841-6-filesystem_hardening.log",
+      "status": "passed"
+    },
+    {
+      "step": "7-service_minimization.sh",
+      "started_at": "2026-12-02T12:32:21Z",
+      "finished_at": "2026-12-02T12:32:21Z",
+      "duration_seconds": 0,
+      "exit_code": 7,
+      "log": "/home/sysadmin/orch-smoke.Pr5bhz/hardening_evidence/20261202T123221Z-1841-7-service_minimization.log",
+      "status": "failed"
+    }
+  ]
+}
