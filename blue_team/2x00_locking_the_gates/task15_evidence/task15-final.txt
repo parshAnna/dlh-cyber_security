@@ -1,0 +1,103 @@
+[PASS] sshd syntax
+[PASS] SSH public keys enabled
+[PASS] SSH password disabled
+[PASS] SSH root login disabled
+[PASS] SSH service active
+[PASS] UFW active
+[PASS] auditd active
+[PASS] AppArmor active
+[PASS] rsyslog active
+[PASS] audit rules loaded
+[PASS] PAM pwquality present
+[PASS] PAM password history present
+[PASS] PAM faillock present
+[PASS] rsyslog configuration
+[PASS] /tmp live mount hardened
+[PASS] /tmp fstab persistent
+[PASS] /var/tmp live mount hardened
+[PASS] /var/tmp fstab persistent
+[PASS] /dev/shm live mount hardened
+[PASS] /dev/shm fstab persistent
+[PASS] fstab parse errors absent
+[PASS] MaxAuthTries = 3
+[PASS] PermitEmptyPasswords = no
+[PASS] X11Forwarding = no
+[PASS] ClientAliveInterval = 300
+[PASS] ClientAliveCountMax = 2
+[PASS] LoginGraceTime = 60
+[PASS] KbdInteractiveAuthentication = no
+[PASS] AllowUsers = medadmin sysadmin
+[PASS] SSH Banner = /etc/issue.net
+[PASS] Default incoming = deny
+[PASS] Default outgoing = allow
+[PASS] UFW logging = on (low)
+[PASS] PAM minlen = 14
+[PASS] PAM dcredit = -1
+[PASS] PAM ucredit = -1
+[PASS] PAM lcredit = -1
+[PASS] PAM ocredit = -1
+[PASS] PAM maxrepeat = 3
+[PASS] PAM usercheck = 1
+[PASS] PAM deny = 5
+[PASS] PAM unlock_time = 900
+[PASS] PAM fail_interval = 900
+[PASS] PAM history = 12
+[PASS] net.ipv4.ip_forward = 0
+[PASS] net.ipv4.conf.all.accept_redirects = 0
+[PASS] net.ipv4.conf.default.accept_redirects = 0
+[PASS] net.ipv4.conf.all.send_redirects = 0
+[PASS] net.ipv4.conf.all.accept_source_route = 0
+[FAIL] net.ipv4.conf.all.log_martians = 0 (expected: 1)
+[PASS] net.ipv4.tcp_syncookies = 1
+[PASS] net.ipv4.icmp_echo_ignore_broadcasts = 1
+[PASS] net.ipv6.conf.all.disable_ipv6 = 1
+[PASS] net.ipv6.conf.default.disable_ipv6 = 1
+[PASS] kernel.randomize_va_space = 2
+[FAIL] fs.suid_dumpable = 2 (expected: 0)
+[PASS] kernel.dmesg_restrict = 1
+[PASS] kernel.kptr_restrict = 2
+[PASS] No world-writable regular files
+[PASS] No world-writable directories without sticky bit
+[PASS] cron.allow authorized users and permissions
+[PASS] oldtool SUID removed
+[PASS] legacy setuid-app SUID removed
+[PASS] shared SGID removed
+[PASS] Apache AppArmor enforce
+[PASS] MySQL AppArmor enforce
+[PASS] Billing AppArmor enforce
+[PASS] UFW exact rule baseline
+[PASS] auth.log retention 90 days
+[PASS] syslog retention 60 days
+[PASS] auth.log permissions 0600
+[PASS] syslog permissions 0600
+[PASS] MedDefense JSON template
+[PASS] Auth JSON routing
+[PASS] Syslog JSON routing
+[PASS] avahi-daemon.service disabled and inactive
+[PASS] cups.service disabled and inactive
+[PASS] cups-browsed.service disabled and inactive
+[PASS] ModemManager.service disabled and inactive
+[PASS] bluetooth.service disabled and inactive
+[PASS] rpcbind.service disabled and inactive
+[PASS] multipathd.service disabled and inactive
+[PASS] open-iscsi.service disabled and inactive
+[PASS] open-vm-tools.service disabled and inactive
+[PASS] lxd-agent.service disabled and inactive
+[PASS] vgauth.service disabled and inactive
+[PASS] Apache service active
+[PASS] MySQL service active
+[PASS] Cron service active
+[PASS] Time synchronization active
+[PASS] Audit identity rules
+[PASS] Audit PAM configuration
+[PASS] Audit SSH configuration
+[PASS] Audit privilege escalation
+[PASS] Audit sudoers
+[PASS] Audit suspicious downloads
+[PASS] Audit billing database
+[PASS] Audit Apache configuration
+[PASS] Audit startup scripts
+[PASS] Audit cron configuration
+[PASS] Audit billing application
+Validation passed: 99 | failed: 2
+EXIT_CODE=1
