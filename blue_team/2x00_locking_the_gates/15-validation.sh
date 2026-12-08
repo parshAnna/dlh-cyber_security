@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+#!/bin/bash
 set -Eeuo pipefail
 [[ $EUID -eq 0 ]] || { echo 'Run with sudo'; exit 2; }
 pass=0; fail=0
