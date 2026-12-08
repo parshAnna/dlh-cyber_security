@@ -8,7 +8,7 @@ SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
 RUN_JSON="$SCRIPT_DIR/hardening_run.json"
 IMPROVEMENT_JSON="$SCRIPT_DIR/hardening_improvement.json"
 LOG_DIR="$SCRIPT_DIR/hardening_evidence"
-MODE=${1:---check}
+MODE=${1:---apply}
 [[ $# -le 1 && ( $MODE == --check || $MODE == --apply ) ]] || { echo 'Usage: sudo ./14-hardening_orchestrator.sh [--check|--apply]' >&2; exit 2; }
 CHECK_ONLY=0
 [[ $MODE == --check ]] && CHECK_ONLY=1
