@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # MedDefense Task 14 - safe, sequential hardening orchestration.
 set -Eeuo pipefail
 umask 077
