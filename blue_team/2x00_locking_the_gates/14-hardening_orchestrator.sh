@@ -29,7 +29,19 @@ STEPS=(
   15-validation.sh
 )
 
-fail_precheck() { printf 'Pre-checks: FAIL - %s\n' "$*" >&2; exit 1; }
+fail_precheck() {
+  local reason="$*" tmp
+  printf 'Pre-checks: FAIL - %s\n' "$reason" >&2
+  if [[ "$MODE" == --apply ]] && command -v python3 >/dev/null 2>&1; then
+    tmp="$(mktemp "$SCRIPT_DIR/.precheck.XXXXXX")" || exit 1
+    if PRECHECK_REASON="$reason" python3 -c 'import json,os,sys; from pathlib import Path; Path(sys.argv[1]).write_text(json.dumps({"status":"failed","phase":"precheck","error":os.environ["PRECHECK_REASON"],"scheduled":13,"completed":0,"failed":0,"exit_code":1,"steps":[]},indent=2)+"\n")' "$tmp"; then
+      mv -f -- "$tmp" "$SCRIPT_DIR/hardening_precheck_failure.json"
+    else
+      rm -f -- "$tmp"
+    fi
+  fi
+  exit 1
+}
 [[ $EUID -eq 0 ]] || fail_precheck 'run with sudo/root'
 [[ -f /etc/os-release ]] && . /etc/os-release
 [[ ${ID:-} == ubuntu ]] || fail_precheck 'Ubuntu VM required; never run on Fedora host'
@@ -89,8 +101,8 @@ PY
     rm -f -- "$tmp1" "$tmp2"
     return 1
   fi
-  mv -f -- "$tmp1" "$RUN_JSON"
-  mv -f -- "$tmp2" "$IMPROVEMENT_JSON"
+  mv -fT -- "$tmp1" "$RUN_JSON" || return 1
+  mv -fT -- "$tmp2" "$IMPROVEMENT_JSON" || return 1
 }
 cleanup() {
   local code=$?
@@ -98,7 +110,11 @@ cleanup() {
   if [[ "$STATUS" != success ]]; then
     [[ -n "$ERROR" ]] || ERROR="Interrupted or failed (exit $code)"
   fi
-  write_reports || true
+  if ! write_reports; then
+    echo 'ERROR: JSON reports could not be saved' >&2
+    STATUS=failed
+    code=1
+  fi
   rm -rf -- "$WORK_DIR"
   printf 'Steps completed: %s\nSteps failed: %s\n' "$COMPLETED" "$FAILED"
   printf 'Before Lynis score: %s\nAfter Lynis score: %s\n' "${BEFORE:-N/A}" "${AFTER:-N/A}"
