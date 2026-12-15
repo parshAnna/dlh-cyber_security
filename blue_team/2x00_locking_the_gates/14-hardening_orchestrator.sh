@@ -62,8 +62,8 @@ exec 9>"$LOG_DIR/.orchestrator.lock"
 flock -n 9 || fail_precheck 'another orchestration is running'
 RUN_ID="$(date -u +%Y%m%dT%H%M%SZ)-$$"
 WORK_DIR="$(mktemp -d "$LOG_DIR/.run-${RUN_ID}.XXXXXX")"
-RESULTS="$WORK_DIR/steps.tsv"
-: > "$RESULTS"
+STEP_RECORDS_PATH="$WORK_DIR/steps.tsv"
+: > "$STEP_RECORDS_PATH"
 STARTED="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
 BEFORE=''; AFTER=''; COMPLETED=0; FAILED=0; ERROR=''; STATUS='failed'
 
@@ -75,14 +75,14 @@ write_reports() {
   tmp2="$(mktemp "$SCRIPT_DIR/.hardening_improvement.XXXXXX")"
   if ! RUN_ID="$RUN_ID" STARTED="$STARTED" FINISHED="$finished" STATUS="$STATUS" \
       BEFORE="$BEFORE" AFTER="$AFTER" COMPLETED="$COMPLETED" FAILED="$FAILED" ERROR="$ERROR" \
-      RESULTS="$RESULTS" python3 - "$tmp1" "$tmp2" <<'PY'
+      STEP_RECORDS_PATH="$STEP_RECORDS_PATH" python3 - "$tmp1" "$tmp2" <<'PY'
 import json, os, sys
 from pathlib import Path
 v = os.environ
 score = lambda name: int(v[name]) if v[name].isdigit() else None
 before, after = score('BEFORE'), score('AFTER')
 steps = []
-for line in Path(v['RESULTS']).read_text().splitlines():
+for line in Path(v['STEP_RECORDS_PATH']).read_text().splitlines():
     name, start, end, seconds, code, logfile = line.split('\t')
     steps.append(dict(step=name, started_at=start, finished_at=end,
                       duration_seconds=int(seconds), exit_code=int(code), log=logfile,
@@ -133,7 +133,7 @@ trap 'ERROR="Interrupted by SIGTERM"; exit 143' TERM
 # Write one record per finished step, with timestamps, exit code and its private log.
 record_step() {
   local step="$1" begin="$2" end="$3" elapsed="$4" code="$5" log="$6"
-  printf '%s\t%s\t%s\t%s\t%s\t%s\n' "$step" "$begin" "$end" "$elapsed" "$code" "$log" >> "$RESULTS"
+  printf '%s\t%s\t%s\t%s\t%s\t%s\n' "$step" "$begin" "$end" "$elapsed" "$code" "$log" >> "$STEP_RECORDS_PATH"
   if (( code == 0 )); then
     [[ "$step" == lynis-after ]] || ((COMPLETED+=1))
   else
