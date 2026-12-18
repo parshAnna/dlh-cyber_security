@@ -1,0 +1,800 @@
+{
+  "system": "billing-srv-01-test",
+  "source_file": "task17_evidence/task15-validaton.log",
+  "source_sha256": "fe9a9cc63254a5e5c9c2973688c0d91210f1863cfcc2d73fb2a7ed19aa35e12f",
+  "summary": {
+    "total": 101,
+    "passed": 99,
+    "failed": 2
+  },
+  "tests": [
+    {
+      "name": "sshd syntax",
+      "status": "pass",
+      "passed": true
+    },
+    {
+      "name": "SSH public keys enabled",
+      "status": "pass",
+      "passed": true
+    },
+    {
+      "name": "SSH password disabled",
+      "status": "pass",
+      "passed": true
+    },
+    {
+      "name": "SSH root login disabled",
+      "status": "pass",
+      "passed": true
+    },
+    {
+      "name": "SSH service active",
+      "status": "pass",
+      "passed": true
+    },
+    {
+      "name": "UFW active",
+      "status": "pass",
+      "passed": true
+    },
+    {
+      "name": "auditd active",
+      "status": "pass",
+      "passed": true
+    },
+    {
+      "name": "AppArmor active",
+      "status": "pass",
+      "passed": true
+    },
+    {
+      "name": "rsyslog active",
+      "status": "pass",
+      "passed": true
+    },
+    {
+      "name": "audit rules loaded",
+      "status": "pass",
+      "passed": true
+    },
+    {
+      "name": "PAM pwquality present",
+      "status": "pass",
+      "passed": true
+    },
+    {
+      "name": "PAM password history present",
+      "status": "pass",
+      "passed": true
+    },
+    {
+      "name": "PAM faillock present",
+      "status": "pass",
+      "passed": true
+    },
+    {
+      "name": "rsyslog configuration",
+      "status": "pass",
+      "passed": true
+    },
+    {
+      "name": "/tmp live mount hardened",
+      "status": "pass",
+      "passed": true
+    },
+    {
+      "name": "/tmp fstab persistent",
+      "status": "pass",
+      "passed": true
+    },
+    {
+      "name": "/var/tmp live mount hardened",
+      "status": "pass",
+      "passed": true
+    },
+    {
+      "name": "/var/tmp fstab persistent",
+      "status": "pass",
+      "passed": true
+    },
+    {
+      "name": "/dev/shm live mount hardened",
+      "status": "pass",
+      "passed": true
+    },
+    {
+      "name": "/dev/shm fstab persistent",
+      "status": "pass",
+      "passed": true
+    },
+    {
+      "name": "fstab parse errors absent",
+      "status": "pass",
+      "passed": true
+    },
+    {
+      "name": "MaxAuthTries = 3",
+      "status": "pass",
+      "passed": true
+    },
+    {
+      "name": "PermitEmptyPasswords = no",
+      "status": "pass",
+      "passed": true
+    },
+    {
+      "name": "X11Forwarding = no",
+      "status": "pass",
+      "passed": true
+    },
+    {
+      "name": "ClientAliveInterval = 300",
+      "status": "pass",
+      "passed": true
+    },
+    {
+      "name": "ClientAliveCountMax = 2",
+      "status": "pass",
+      "passed": true
+    },
+    {
+      "name": "LoginGraceTime = 60",
+      "status": "pass",
+      "passed": true
+    },
+    {
+      "name": "KbdInteractiveAuthentication = no",
+      "status": "pass",
+      "passed": true
+    },
+    {
+      "name": "AllowUsers = medadmin sysadmin",
+      "status": "pass",
+      "passed": true
+    },
+    {
+      "name": "SSH Banner = /etc/issue.net",
+      "status": "pass",
+      "passed": true
+    },
+    {
+      "name": "Default incoming = deny",
+      "status": "pass",
+      "passed": true
+    },
+    {
+      "name": "Default outgoing = allow",
+      "status": "pass",
+      "passed": true
+    },
+    {
+      "name": "UFW logging = on (low)",
+      "status": "pass",
+      "passed": true
+    },
+    {
+      "name": "PAM minlen = 14",
+      "status": "pass",
+      "passed": true
+    },
+    {
+      "name": "PAM dcredit = -1",
+      "status": "pass",
+      "passed": true
+    },
+    {
+      "name": "PAM ucredit = -1",
+      "status": "pass",
+      "passed": true
+    },
+    {
+      "name": "PAM lcredit = -1",
+      "status": "pass",
+      "passed": true
+    },
+    {
+      "name": "PAM ocredit = -1",
+      "status": "pass",
+      "passed": true
+    },
+    {
+      "name": "PAM maxrepeat = 3",
+      "status": "pass",
+      "passed": true
+    },
+    {
+      "name": "PAM usercheck = 1",
+      "status": "pass",
+      "passed": true
+    },
+    {
+      "name": "PAM deny = 5",
+      "status": "pass",
+      "passed": true
+    },
+    {
+      "name": "PAM unlock_time = 900",
+      "status": "pass",
+      "passed": true
+    },
+    {
+      "name": "PAM fail_interval = 900",
+      "status": "pass",
+      "passed": true
+    },
+    {
+      "name": "PAM history = 12",
+      "status": "pass",
+      "passed": true
+    },
+    {
+      "name": "net.ipv4.ip_forward = 0",
+      "status": "pass",
+      "passed": true
+    },
+    {
+      "name": "net.ipv4.conf.all.accept_redirects = 0",
+      "status": "pass",
+      "passed": true
+    },
+    {
+      "name": "net.ipv4.conf.default.accept_redirects = 0",
+      "status": "pass",
+      "passed": true
+    },
+    {
+      "name": "net.ipv4.conf.all.send_redirects = 0",
+      "status": "pass",
+      "passed": true
+    },
+    {
+      "name": "net.ipv4.conf.all.accept_source_route = 0",
+      "status": "pass",
+      "passed": true
+    },
+    {
+      "name": "net.ipv4.conf.all.log_martians = 0 (expected: 1)",
+      "status": "fail",
+      "passed": false
+    },
+    {
+      "name": "net.ipv4.tcp_syncookies = 1",
+      "status": "pass",
+      "passed": true
+    },
+    {
+      "name": "net.ipv4.icmp_echo_ignore_broadcasts = 1",
+      "status": "pass",
+      "passed": true
+    },
+    {
+      "name": "net.ipv6.conf.all.disable_ipv6 = 1",
+      "status": "pass",
+      "passed": true
+    },
+    {
+      "name": "net.ipv6.conf.default.disable_ipv6 = 1",
+      "status": "pass",
+      "passed": true
+    },
+    {
+      "name": "kernel.randomize_va_space = 2",
+      "status": "pass",
+      "passed": true
+    },
+    {
+      "name": "fs.suid_dumpable = 2 (expected: 0)",
+      "status": "fail",
+      "passed": false
+    },
+    {
+      "name": "kernel.dmesg_restrict = 1",
+      "status": "pass",
+      "passed": true
+    },
+    {
+      "name": "kernel.kptr_restrict = 2",
+      "status": "pass",
+      "passed": true
+    },
+    {
+      "name": "No world-writable regular files",
+      "status": "pass",
+      "passed": true
+    },
+    {
+      "name": "No world-writable directories without sticky bit",
+      "status": "pass",
+      "passed": true
+    },
+    {
+      "name": "cron.allow authorized users and permissions",
+      "status": "pass",
+      "passed": true
+    },
+    {
+      "name": "oldtool SUID removed",
+      "status": "pass",
+      "passed": true
+    },
+    {
+      "name": "legacy setuid-app SUID removed",
+      "status": "pass",
+      "passed": true
+    },
+    {
+      "name": "shared SGID removed",
+      "status": "pass",
+      "passed": true
+    },
+    {
+      "name": "Apache AppArmor enforce",
+      "status": "pass",
+      "passed": true
+    },
+    {
+      "name": "MySQL AppArmor enforce",
+      "status": "pass",
+      "passed": true
+    },
+    {
+      "name": "Billing AppArmor enforce",
+      "status": "pass",
+      "passed": true
+    },
+    {
+      "name": "UFW exact rule baseline",
+      "status": "pass",
+      "passed": true
+    },
+    {
+      "name": "auth.log retention 90 days",
+      "status": "pass",
+      "passed": true
+    },
+    {
+      "name": "syslog retention 60 days",
+      "status": "pass",
+      "passed": true
+    },
+    {
+      "name": "auth.log permissions 0600",
+      "status": "pass",
+      "passed": true
+    },
+    {
+      "name": "syslog permissions 0600",
+      "status": "pass",
+      "passed": true
+    },
+    {
+      "name": "MedDefense JSON template",
+      "status": "pass",
+      "passed": true
+    },
+    {
+      "name": "Auth JSON routing",
+      "status": "pass",
+      "passed": true
+    },
+    {
+      "name": "Syslog JSON routing",
+      "status": "pass",
+      "passed": true
+    },
+    {
+      "name": "avahi-daemon.service disabled and inactive",
+      "status": "pass",
+      "passed": true
+    },
+    {
+      "name": "cups.service disabled and inactive",
+      "status": "pass",
+      "passed": true
+    },
+    {
+      "name": "cups-browsed.service disabled and inactive",
+      "status": "pass",
+      "passed": true
+    },
+    {
+      "name": "ModemManager.service disabled and inactive",
+      "status": "pass",
+      "passed": true
+    },
+    {
+      "name": "bluetooth.service disabled and inactive",
+      "status": "pass",
+      "passed": true
+    },
+    {
+      "name": "rpcbind.service disabled and inactive",
+      "status": "pass",
+      "passed": true
+    },
+    {
+      "name": "multipathd.service disabled and inactive",
+      "status": "pass",
+      "passed": true
+    },
+    {
+      "name": "open-iscsi.service disabled and inactive",
+      "status": "pass",
+      "passed": true
+    },
+    {
+      "name": "open-vm-tools.service disabled and inactive",
+      "status": "pass",
+      "passed": true
+    },
+    {
+      "name": "lxd-agent.service disabled and inactive",
+      "status": "pass",
+      "passed": true
+    },
+    {
+      "name": "vgauth.service disabled and inactive",
+      "status": "pass",
+      "passed": true
+    },
+    {
+      "name": "Apache service active",
+      "status": "pass",
+      "passed": true
+    },
+    {
+      "name": "MySQL service active",
+      "status": "pass",
+      "passed": true
+    },
+    {
+      "name": "Cron service active",
+      "status": "pass",
+      "passed": true
+    },
+    {
+      "name": "Time synchronization active",
+      "status": "pass",
+      "passed": true
+    },
+    {
+      "name": "Audit identity rules",
+      "status": "pass",
+      "passed": true
+    },
+    {
+      "name": "Audit PAM configuration",
+      "status": "pass",
+      "passed": true
+    },
+    {
+      "name": "Audit SSH configuration",
+      "status": "pass",
+      "passed": true
+    },
+    {
+      "name": "Audit privilege escalation",
+      "status": "pass",
+      "passed": true
+    },
+    {
+      "name": "Audit sudoers",
+      "status": "pass",
+      "passed": true
+    },
+    {
+      "name": "Audit suspicious downloads",
+      "status": "pass",
+      "passed": true
+    },
+    {
+      "name": "Audit billing database",
+      "status": "pass",
+      "passed": true
+    },
+    {
+      "name": "Audit Apache configuration",
+      "status": "pass",
+      "passed": true
+    },
+    {
+      "name": "Audit startup scripts",
+      "status": "pass",
+      "passed": true
+    },
+    {
+      "name": "Audit cron configuration",
+      "status": "pass",
+      "passed": true
+    },
+    {
+      "name": "Audit billing application",
+      "status": "pass",
+      "passed": true
+    }
+  ],
+  "control_mappings_verified": false,
+  "controls": [
+    {
+      "control_id": "MD-CIS-01",
+      "passed": true,
+      "evidence_tests": [
+        "SSH root login disabled"
+      ]
+    },
+    {
+      "control_id": "MD-CIS-06",
+      "passed": true,
+      "evidence_tests": [
+        "MaxAuthTries = 3",
+        "X11Forwarding = no"
+      ]
+    },
+    {
+      "control_id": "MD-CIS-09",
+      "passed": true,
+      "evidence_tests": [
+        "kernel.randomize_va_space = 2",
+        "kernel.dmesg_restrict = 1"
+      ]
+    },
+    {
+      "control_id": "MD-CIS-12",
+      "passed": true,
+      "evidence_tests": [
+        "Audit privilege escalation",
+        "Audit identity rules"
+      ]
+    },
+    {
+      "control_id": "MD-CIS-13",
+      "passed": true,
+      "evidence_tests": [
+        "No world-writable regular files"
+      ]
+    }
+  ],
+  "partial_control_evidence": [
+    {
+      "control_id": "MD-CIS-03",
+      "assessment": "partial",
+      "evidence_tests": [
+        {
+          "name": "PAM pwquality present",
+          "status": "pass",
+          "passed": true
+        },
+        {
+          "name": "PAM password history present",
+          "status": "pass",
+          "passed": true
+        },
+        {
+          "name": "PAM faillock present",
+          "status": "pass",
+          "passed": true
+        },
+        {
+          "name": "PAM minlen = 14",
+          "status": "pass",
+          "passed": true
+        },
+        {
+          "name": "PAM dcredit = -1",
+          "status": "pass",
+          "passed": true
+        },
+        {
+          "name": "PAM ucredit = -1",
+          "status": "pass",
+          "passed": true
+        },
+        {
+          "name": "PAM lcredit = -1",
+          "status": "pass",
+          "passed": true
+        },
+        {
+          "name": "PAM ocredit = -1",
+          "status": "pass",
+          "passed": true
+        },
+        {
+          "name": "PAM maxrepeat = 3",
+          "status": "pass",
+          "passed": true
+        },
+        {
+          "name": "PAM usercheck = 1",
+          "status": "pass",
+          "passed": true
+        },
+        {
+          "name": "PAM deny = 5",
+          "status": "pass",
+          "passed": true
+        },
+        {
+          "name": "PAM unlock_time = 900",
+          "status": "pass",
+          "passed": true
+        },
+        {
+          "name": "PAM fail_interval = 900",
+          "status": "pass",
+          "passed": true
+        },
+        {
+          "name": "PAM history = 12",
+          "status": "pass",
+          "passed": true
+        },
+        {
+          "name": "Audit PAM configuration",
+          "status": "pass",
+          "passed": true
+        }
+      ],
+      "verification_gap": "Functional PAM authentication test missing"
+    },
+    {
+      "control_id": "MD-CIS-07",
+      "assessment": "partial",
+      "evidence_tests": [
+        {
+          "name": "avahi-daemon.service disabled and inactive",
+          "status": "pass",
+          "passed": true
+        },
+        {
+          "name": "cups.service disabled and inactive",
+          "status": "pass",
+          "passed": true
+        },
+        {
+          "name": "cups-browsed.service disabled and inactive",
+          "status": "pass",
+          "passed": true
+        },
+        {
+          "name": "ModemManager.service disabled and inactive",
+          "status": "pass",
+          "passed": true
+        },
+        {
+          "name": "bluetooth.service disabled and inactive",
+          "status": "pass",
+          "passed": true
+        },
+        {
+          "name": "rpcbind.service disabled and inactive",
+          "status": "pass",
+          "passed": true
+        },
+        {
+          "name": "multipathd.service disabled and inactive",
+          "status": "pass",
+          "passed": true
+        },
+        {
+          "name": "open-iscsi.service disabled and inactive",
+          "status": "pass",
+          "passed": true
+        },
+        {
+          "name": "open-vm-tools.service disabled and inactive",
+          "status": "pass",
+          "passed": true
+        },
+        {
+          "name": "lxd-agent.service disabled and inactive",
+          "status": "pass",
+          "passed": true
+        },
+        {
+          "name": "vgauth.service disabled and inactive",
+          "status": "pass",
+          "passed": true
+        }
+      ],
+      "verification_gap": "Listener and approved inventory review missing"
+    },
+    {
+      "control_id": "MD-CIS-08",
+      "assessment": "partial",
+      "evidence_tests": [
+        {
+          "name": "net.ipv4.conf.all.accept_redirects = 0",
+          "status": "pass",
+          "passed": true
+        },
+        {
+          "name": "net.ipv4.conf.default.accept_redirects = 0",
+          "status": "pass",
+          "passed": true
+        },
+        {
+          "name": "net.ipv4.conf.all.send_redirects = 0",
+          "status": "pass",
+          "passed": true
+        },
+        {
+          "name": "net.ipv4.conf.all.accept_source_route = 0",
+          "status": "pass",
+          "passed": true
+        },
+        {
+          "name": "net.ipv4.conf.all.log_martians = 0 (expected: 1)",
+          "status": "fail",
+          "passed": false
+        }
+      ],
+      "verification_gap": "Per-interface validation incomplete"
+    },
+    {
+      "control_id": "MD-CIS-10",
+      "assessment": "partial",
+      "evidence_tests": [
+        {
+          "name": "UFW active",
+          "status": "pass",
+          "passed": true
+        },
+        {
+          "name": "Default incoming = deny",
+          "status": "pass",
+          "passed": true
+        },
+        {
+          "name": "UFW logging = on (low)",
+          "status": "pass",
+          "passed": true
+        },
+        {
+          "name": "UFW exact rule baseline",
+          "status": "pass",
+          "passed": true
+        }
+      ],
+      "verification_gap": "Network reachability test missing"
+    },
+    {
+      "control_id": "MD-CIS-14",
+      "assessment": "partial",
+      "evidence_tests": [
+        {
+          "name": "rsyslog active",
+          "status": "pass",
+          "passed": true
+        },
+        {
+          "name": "rsyslog configuration",
+          "status": "pass",
+          "passed": true
+        },
+        {
+          "name": "auth.log retention 90 days",
+          "status": "pass",
+          "passed": true
+        },
+        {
+          "name": "syslog retention 60 days",
+          "status": "pass",
+          "passed": true
+        },
+        {
+          "name": "auth.log permissions 0600",
+          "status": "pass",
+          "passed": true
+        },
+        {
+          "name": "syslog permissions 0600",
+          "status": "pass",
+          "passed": true
+        }
+      ],
+      "verification_gap": "Journald persistence test missing"
+    }
+  ]
+}
