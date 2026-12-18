@@ -48,3 +48,5 @@ The [First Watch assessment](../1x00_first_watch/16-security_posture_assessment.
 ## Repository placement
 
 Store these files in `blue_team/1x01_know_your_enemy` within `dlh-cyber_security`. Subsequent tasks will extend this analysis when their instructions and evidence are supplied.
+
+- [Task 17 — The What-If](17-threat_evolution.md): Threat evolution analysis for clinical trials, cloud EHR migration and ransomware publicity.
