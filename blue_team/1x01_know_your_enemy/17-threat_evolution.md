@@ -1,8 +1,8 @@
 # MedDefense Health Systems — The What-If: Threat Landscape Evolution
 
-**Prepared for:** James Chen, Deputy CISO  
-**Prepared by:** Junior Security Analyst  
-**Scope:** Task 17 — prospective impact assessment of three independent business/environment changes.  
+**Prepared for:** James Chen, Deputy CISO
+**Prepared by:** Junior Security Analyst
+**Scope:** Task 17 — prospective impact assessment of three independent business/environment changes.
 **Method:** Re-rank the existing T16 Top Five using changes in adversary motivation, feasible entry paths, affected clinical assets and documented security gaps. Rankings are qualitative planning judgments, **not** predictions, observed attacks or evidence that proposed controls are deployed.
 
 ## Reference baseline: Task 16
