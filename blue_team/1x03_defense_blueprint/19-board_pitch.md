@@ -2,16 +2,16 @@
 
 ## 1. Current State
 
-After four weeks of assessment, MedDefense faces **Critical cybersecurity risk**: remote access is too broad, systems are insufficiently separated, security coverage is uneven, and recovery of essential clinical services is unproven. **We know our weak points, but the protections we need are not yet in place.**
+After four weeks of assessment, MedDefense's cybersecurity risk remains **Critical**. Weak remote-access protections, overly broad internal connections, and untested recovery capabilities put essential hospital services at risk. We have identified the weaknesses, but the necessary protections are not yet in place.
 
 ## 2. The Risk
 
-An attacker using stolen remote-access credentials could spread ransomware through our central login system, disrupting patient records and billing. One such incident could cost **$9,548,000**; at an assumed 30% chance per year, that means **$2,864,400 in expected annual loss**—a planning estimate, not a prediction.
+A stolen remote-access password could allow criminals to spread ransomware, shutting down patient records and billing operations. One major incident could cost **$9,548,000**, with an estimated **$2,864,400 in expected annual loss**. These figures are planning estimates, not predictions.
 
 ## 3. The Plan
 
-**Approve phased security spending of up to $120,000**, provided Finance confirms that the complete six-month program fits the budget. First, add **multifactor authentication** (a second sign-in check), **network segmentation** (blocking unnecessary connections between systems), and **Wazuh monitoring** (central security alerts); together, these have an estimated **$63,000 annual cost** and **$705,000 in potential annual risk reduction**. Add independent, tamper-resistant backups and a safer Westside firewall to strengthen recovery and clinic connectivity. The five measures total **$97,000 in estimated annual costs** or approximately **$115,000 in first-year cash**, before unpriced needs; release funds in stages after Finance and clinical teams verify costs and safety.
+**We recommend approving phased security spending of up to $120,000**, subject to Finance confirming the complete six-month budget. Our first three priorities are stronger login protection, separating critical hospital systems, and detecting suspicious activity quickly; together, these cost approximately **$63,000 annually** and could reduce expected annual losses by **$705,000**. We also recommend protected offsite backups and a safer Westside firewall to improve service recovery and prevent attacks from spreading. All five measures cost approximately **$97,000 annually**, with estimated first-year spending of **$115,000**; funds will be released only after additional costs and patient-safety requirements are verified.
 
 ## 4. The Return
 
-Our planning model assigns the five measures **$785,000 in potential annual losses avoided**—approximately **$8.09 per $1 of annual cost**. These estimates overlap and are **not guaranteed savings**; success must be demonstrated through access checks, monitored alerts, and recovery tests.
+The five measures represent **$785,000 in estimated annual risk reduction**, equivalent to approximately **$8.09 in potential losses avoided for every $1 of annual cost**. These estimates overlap and are not guaranteed savings; we will measure success through security and recovery testing.
