@@ -27,6 +27,7 @@ This project examines external threats in relation to MedDefense's documented in
 - [Task 10 — Critical Kill Chains](10-kill_chains.md): five Task 9 threat paths developed from initial access through business impact, with evidence-based gaps and multiple defensive break points.
 
 - [Task 11 — STRIDE Threat Model for the EHR](11-stride_ehr.md): twelve MedDefense-specific threats across all six STRIDE categories, mapped to T8 vectors, deployed controls and First Watch gaps.
+- [Task 12 — STRIDE Across the Architecture](12-stride_architecture.md): PACS, Active Directory and network infrastructure STRIDE triage.
 
 - [Task 13 — MITRE ATT&CK Mapping](13-attck_mapping.md): all 17 steps from two MedDefense attack narratives mapped to primary Enterprise tactics, specific techniques, alternatives and environment factors.
 

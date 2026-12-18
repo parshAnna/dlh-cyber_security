@@ -1,0 +1,71 @@
+# MedDefense Health Systems — STRIDE Across the Architecture
+
+**Prepared for:** James Chen, Deputy CISO  
+**Prepared by:** Junior Security Analyst  
+**Scope:** Task 12 — surface-level STRIDE assessment of PACS/medical imaging, Active Directory, and network infrastructure.
+
+## Evidence basis and rating method
+
+This analysis cross-references the First Watch [Asset Registry](../1x00_first_watch/7-asset_registry.md), [Criticality Assessment](../1x00_first_watch/8-criticality_assessment.md), [Data Map](../1x00_first_watch/9-data_map.md), [Complete Control Matrix](../1x00_first_watch/10-complete_control_matrix.md), [Prioritized Gap Analysis](../1x00_first_watch/12-gap_analysis.md), and [MRI Compensating Controls](../1x00_first_watch/6-compensating_controls.md). It extends the existing [Task 11 EHR STRIDE model](11-stride_ehr.md), without repeating that system's full analysis.
+
+**STRIDE:** S = Spoofing; T = Tampering; R = Repudiation; I = Information Disclosure; D = Denial of Service; E = Elevation of Privilege. **Severity:** C = Critical (credible patient-safety or multi-service clinical consequence); H = High (significant sensitive-data, service or authentication impact); M = Medium; L = Low. Severity represents potential impact in this environment, **not** a confirmed exploit, measured likelihood, or deployed mitigation. Where a pathway depends on undocumented permissions or configurations it is explicitly conditional. Source-level scan and incident observations are not new live test results.
+
+## 1. PACS / Medical Imaging
+
+**System:** `pacs-srv-01` (A-038), MRI controller `WS-RAD-01` (A-016), the MRI scanner (A-091), and radiology access workstations.
+
+**Architecture Notes:** PACS is a Windows Server 2016 host at `10.10.2.12`, with reported ports 135/445/4242/11112. The MRI controller at `10.10.1.70` has an XP SP3 scan fingerprint, while the MRI scenario describes Windows XP Embedded; its precise OS edition remains unverified. The controller must transfer studies to PACS, supports about 45 MRI studies daily, and shares the general workstation network rather than a verified protective boundary. Radiology uses a shared PACS workstation login (C-052); the exact host and rights are unmapped. PACS has weak local Windows event logging (C-034), reactive review (C-038), and **is explicitly excluded** from the documented backup set (C-022). Imaging flows and encryption have not been independently validated. **Sources:** [Registry](../1x00_first_watch/7-asset_registry.md), [Data Map](../1x00_first_watch/9-data_map.md), [Control Matrix](../1x00_first_watch/10-complete_control_matrix.md), GAP-003/GAP-005/GAP-011.
+
+| STRIDE | Threat | Impact | Severity |
+|---|---|---|---|
+| **S** | A person or intruder reuses the shared radiology PACS identity (C-052), so access appears to originate from an authorized workstation user. **GAP-011**. | Unauthorized image access or study actions under an apparently legitimate identity; weak person-level attribution. | **H** |
+| **T** | With PACS write privileges, an attacker alters, substitutes, or misassociates image studies or patient metadata; study-integrity controls are not evidenced. | A clinician could interpret the wrong study or altered image, potentially making an unsafe diagnosis or treatment decision. | **C** |
+| **R** | Shared PACS accounts and locally retained/reactively reviewed Windows events permit a user to deny a study export or alteration; detailed PACS application audit is unverified. **GAP-011**. | Incident reconstruction and clinical accountability become unreliable. | **H** |
+| **I** | An attacker with valid or stolen imaging access could retrieve Restricted patient-linked studies through PACS services or a radiology session; exposed ports alone do not prove anonymous access. | Disclosure of diagnostic images and patient identifiers, with clinical confidentiality and extortion consequences. | **H** |
+| **D** | Ransomware or destructive misuse reaches PACS through a compromised radiology endpoint or internal route and makes its archive unavailable; **PACS is excluded from backup**. **GAP-003/GAP-005**. | Time-sensitive imaging review and new study workflows may stop, with no evidenced PACS restoration method and potential delay to diagnosis. | **C** |
+| **E** | A compromised MRI/radiology workstation abuses an overprivileged PACS service or shared account to obtain server-side study-management rights; actual privilege boundaries require verification. **GAP-011/GAP-016**. | From one endpoint, the attacker could gain broader access to the imaging archive and manipulate or destroy more studies. | **H** |
+
+**Top Threat — D: PACS archive outage without recoverable backup (Critical).** PACS is a clinical dependency and is explicitly outside the documented backup scope; disruption could affect urgent imaging and approximately 45 daily MRI studies. This combines an evidenced recovery gap (GAP-003) with plausible internal exposure (GAP-005), without claiming ransomware has already reached PACS. **Priority:** establish a PACS-capable, independently protected and restore-tested recovery copy; separately deploy the *proposed*, clinically validated MRI isolation (CC-01) without disrupting mandatory study transfer. Integrity tampering is also Critical and warrants study-level audit and reconciliation.
+
+## 2. Active Directory
+
+**System:** `ad-dc-01` (A-040) and `ad-dc-02` (A-041), including directory authentication, DNS, policy administration and identities used across MedDefense.
+
+**Architecture Notes:** Both domain controllers are Windows Server 2019 on Central's server network, at `10.10.2.20` and `10.10.2.21`, with directory/authentication services reported on 53/88/135/389/445/636. Central's flat network and broad VPN-to-server rules expose authentication infrastructure to more internal sources than an approved flow inventory has established. Windows password and lockout policies (C-013–C-015) and a secondary DC (C-050) provide some protection, but MFA is not organization-wide, effective privileged access rules and auditing remain unverified, and C-022 includes `ad-dc-01` **but excludes `ad-dc-02`** from backup. Two DCs do not guarantee successful failover after malicious directory-wide changes. **Sources:** [Registry](../1x00_first_watch/7-asset_registry.md), [Control Matrix](../1x00_first_watch/10-complete_control_matrix.md), GAP-011/GAP-016.
+
+| STRIDE | Threat | Impact | Severity |
+|---|---|---|---|
+| **S** | Stolen or reused privileged credentials impersonate a legitimate administrator during domain authentication; MFA/identity lifecycle coverage is incomplete. **GAP-011**. | An intruder may be trusted as an administrator and gain access to organization-wide identities and clinical systems. | **C** |
+| **T** | An actor with sufficient directory privileges changes Group Policy, group memberships, DNS settings, or service identities without approved change validation. | Unauthorized permissions or false authentication/routing decisions could undermine clinical application integrity across sites. | **C** |
+| **R** | Privileged directory changes occur under shared/stolen accounts without demonstrated immutable, centralized DC audit and individual attribution. **GAP-011**. | Investigators cannot confidently establish who changed access rights or when harmful policy changes began. | **H** |
+| **I** | A domain foothold with applicable directory privileges reads identity attributes, sensitive directory configuration or reusable credential material; no specific extraction is claimed. | Privileged identity disclosure can facilitate lateral movement and subsequent access to Restricted clinical information. | **H** |
+| **D** | Ransomware, malicious directory configuration or coordinated failure makes authentication/DNS unavailable across **both** DCs; loss of only one DC does not imply full outage. | Clinical users and services may be unable to authenticate or resolve necessary hosts; cross-site operations can be disrupted. | **C** |
+| **E** | A compromised workstation or delegated account exploits excessive privileges or misconfigured delegation to gain domain-administrative authority; the exact escalation path is conditional. **GAP-011/GAP-016**. | Domain-wide control over accounts, policies and access to multiple critical clinical services, enabling broad ransomware or data compromise. | **C** |
+
+**Top Threat — E: Domain-wide privilege escalation (Critical).** Identity is a shared trust dependency, so gaining domain-administrative rights can turn one limited foothold into influence over many critical services. Weak organization-wide MFA coverage and unverified least-privilege boundaries increase concern, although a working escalation exploit has not been demonstrated. **Priority:** validate and limit privileged/delegated rights, enforce individual strong authentication on supported administration paths, collect independent DC security events, and test recovery of both controllers and directory state.
+
+## 3. Network Infrastructure
+
+**System:** Fortinet FortiGate 100F perimeter/VPN (A-086), Central Cisco core switch (A-087), Westside Netgear Nighthawk router (A-074), and the Westside/HQ VPN paths.
+
+**Architecture Notes:** The FortiGate terminates perimeter and intersite connections. Its rules include scoped inbound web filtering (C-001) and a catch-all deny (C-003), but VPN policies permit **ALL services** toward the Central server subnet (C-002), and firewall logging is local/weak (C-004). Central is reported as a flat `10.10.0.0/16` network without verified internal segmentation; the purported DMZ's real enforcement is unresolved. The core switch's management IP, configuration audit, backup and redundant/failover status are not evidenced. Westside uses a consumer Netgear router at `10.10.10.1` with an IPSec link and no dedicated site firewall reported. HQ's landlord-managed network and VPN access controls lack independent validation. A credential sheet was found near a **switch stack**, but its identity is not proven to be the Central core; do not transfer that observation directly to A-087. **Sources:** [Environment Summary](../1x00_first_watch/0-environment_summary.md), [Registry](../1x00_first_watch/7-asset_registry.md), [Control Matrix](../1x00_first_watch/10-complete_control_matrix.md), GAP-004/GAP-016/GAP-021.
+
+| STRIDE | Threat | Impact | Severity |
+|---|---|---|---|
+| **S** | A stolen VPN identity or a device impersonating an approved network peer is accepted as trusted on an intersite route; VPN authentication and peer validation details are unverified. **GAP-011/GAP-016**. | A remote intruder could gain a foothold with unnecessary access to Central server services. | **H** |
+| **T** | An attacker with actual network-management rights modifies FortiGate allow rules, VPN routes or core-switch VLAN/routing configuration; exposed switch-stack credentials are a warning, not proof of core access. **GAP-004/GAP-016**. | Clinical traffic may be redirected, isolated or exposed; compromised policy can undermine network-wide segmentation and service integrity. | **C** |
+| **R** | Changes to tunnel, firewall or switch policy cannot be reliably attributed if local firewall logs are altered or core configuration audits are absent. **GAP-004**. | Investigators may be unable to reconstruct policy changes or demonstrate authorized network administration. | **H** |
+| **I** | A party controlling a reachable internal segment or an unauthorized network path observes patient-linked traffic or routing metadata; actual encryption for each clinical flow is unverified. **GAP-016**. | Potential disclosure of Restricted patient or credential information and exposure of sensitive network topology. | **H** |
+| **D** | FortiGate or Central core failure, malicious reconfiguration, or network flooding interrupts intersite and internal paths; tested core redundancy and failover are not documented. **GAP-004**. | Multiple clinical systems and Westside/HQ access to Central services can become unavailable together. | **C** |
+| **E** | After entering through an overly broad VPN or an inadequately segmented internal host, an actor reaches network-management services and uses a separate weak/admin credential to gain configuration privileges; reachability alone does **not** prove privilege. **GAP-016**. | Perimeter and internal security rules can be disabled or bypassed, expanding the attacker's access to clinical assets. | **C** |
+
+**Top Threat — D: Loss of the shared Central network dependency (Critical).** Critical clinical workloads and two remote-site VPN paths depend on the Central network, while core configuration recovery and tested failover remain unverified (GAP-004). A single major failure could therefore interrupt care workflows across several services; the model does not assert that a spare core does not exist. **Priority:** inventory and back up FortiGate/core configurations, validate redundancy and rollback, replace VPN `ALL` permissions with approved service-level flows, and add independent change/traffic alerting. Review the Westside and HQ trust boundaries rather than assuming a VPN tunnel is itself a least-privilege boundary.
+
+## Cross-system conclusions and verification boundaries
+
+1. **Clinical integrity:** PACS study alteration is a direct safety concern; authentication trust through AD and network routing integrity can broaden that risk.
+2. **Availability:** PACS has an explicit backup exclusion, while AD and core-network recovery/failover have important documentation and test gaps. Do not equate an unknown failover plan with proof of failure.
+3. **Attack-path containment:** Broad internal/VPN connectivity and shared identities plausibly connect a radiology foothold to PACS and other services. Actual exploitability, administrative permissions, clinical ports, encryption and routes remain to be tested under approved change control.
+4. **Proposed versus implemented:** MRI segmentation, independent monitoring, least-privilege VPN rewrites and improved recoverability are **recommendations**; the cited evidence does not establish that they are already deployed.
+
+**Assessment status:** Documentary STRIDE triage for threat awareness and prioritization. No unauthorized scan, live exploitation or clinical change is implied.
